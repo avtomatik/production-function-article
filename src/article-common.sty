@@ -1,0 +1,13 @@
+\NeedsTeXFormat{LaTeX2e}[2020-10-01]
+\ProvidesPackage{article-common}[2026/11/26 Shared article conventions]
+% Keep the original math fonts and Babel conventions for textual fidelity.
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{enumitem}
+\RequirePackage{graphicx}
+% Optional typography pass; off by default to preserve historical pagination.
+% Historical layout: the three later articles used letter-sized class dimensions
+% but A4 PDF media. Set the output media without reflowing their text.
+\DeclareOption{a4output}{\AtBeginDocument{\pdfpagewidth=210mm\pdfpageheight=297mm}}
+\DeclareOption{refined}{\AtEndOfPackage{\RequirePackage{microtype}}}
+\ProcessOptions\relax
+\endinput

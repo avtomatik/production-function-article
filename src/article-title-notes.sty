@@ -1,0 +1,7 @@
+\NeedsTeXFormat{LaTeX2e}[2020-10-01]
+\ProvidesPackage{article-title-notes}[2026/11/26 Historical unmarked author notes]
+% Preserve the original unmarked acknowledgement and footnote counter behavior.
+\RenewDocumentCommand\thanks{m}{%
+  \protected@xdef\@thanks{\@thanks\protect\footnotetext{#1}}%
+}
+\endinput

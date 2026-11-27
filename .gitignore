@@ -264,12 +264,11 @@ TSWLatexianTemp*
 # standalone packages
 *.sta
 
-# # игнорировать все файлы
-# **
-
-# # кроме .tex и .pdf
-# !**.tex
-# !**.pdf
-
-# Other
+###############################################################################
+# Apple Desktop Services Store
+###############################################################################
 .DS_Store
+
+# Local reproducible builds
+/build/
+__pycache__/
