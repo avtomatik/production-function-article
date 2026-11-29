@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
 """Conservative source and PDF regression checks against the supplied snapshot."""
-from __future__ import annotations
-
 import argparse
 import re
 import unicodedata

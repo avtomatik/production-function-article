@@ -20,3 +20,12 @@ Five original plots were cropped as vector PDF assets, with surrounding text rem
 ## Limitations
 
 PDF extraction differs by renderer, ligature mapping, mathematical reading order, float placement and line-end hyphenation. The inventory comparison ignores ASCII hyphens and whitespace; it is not a character-by-character reading-order proof. Some line wraps, float placements and spacing differ, although page counts match. Original layout warnings (overfull boxes, notably tables and long equations) remain, and no blanket claim of perfect visual or textual PDF identity is made. The supplied historical PDFs remain available unchanged. The optional microtype profile is not included in this verification.
+
+
+## Monochrome edition — 2026-11-27
+
+All five recovered figures were restyled directly in their PDF vector content streams. The archived colored crops are unchanged. The conversion modifies only drawing styles, not path coordinates or text. Original marker shapes and the figure 5 scatter intensity gradient were retained (the latter mapped to a constrained grayscale range); line patterns and marker fill distinguish series without color. All five figures passed exact raw text and vector path-coordinate comparisons.
+
+Compared with the previous refactored edition, all four article `.tex` files are byte-for-byte identical. All 75 rebuilt pages passed exact PyMuPDF raw text extraction comparisons, including glyph positions, text order and font metadata. At 144 DPI, the only changed pixels were within the five chart regions of the Cobb–Douglas article (pages 14, 17, 19, 20 and 23); the other 70 pages were pixel-identical. The original-source regression check also passes with `--allow-known`; the previously documented comma discrepancy is unchanged.
+
+The new `reference/edition-baseline.json` stores source and per-page raw extraction hashes from the previous refactored edition. Run `make verify-edition` for strict regression. This is an extraction-based check using the recorded PyMuPDF version, not a proof across arbitrary PDF viewers. No layout or prose changes were made in this edition.

@@ -1,7 +1,7 @@
 LATEXMK ?= latexmk
 PYTHON ?= python3
 
-.PHONY: all pdf verify clean
+.PHONY: all pdf verify verify-edition monochrome clean
 all: pdf
 
 pdf:
@@ -10,6 +10,12 @@ pdf:
 
 verify: pdf
 	$(PYTHON) scripts/verify.py --candidate build
+
+verify-edition: pdf
+	$(PYTHON) scripts/verify_edition.py --candidate build
+
+monochrome:
+	$(PYTHON) scripts/monochrome_figures.py
 
 clean:
 	rm -rf build
